@@ -6,6 +6,10 @@ venv/
 # Python cache
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
 
 # Environment variables and secrets
 .env
@@ -17,3 +21,30 @@ __pycache__/
 
 # Setup script
 github_setup.sh
+
+# Hugging Face cache
+cache/
+.cache/
+hf_cache/
+
+# Model checkpoints and outputs
+checkpoints/
+optuna_checkpoints/
+runs/
+wandb/
+
+# Trained models
+*.joblib
+*.safetensors
+pytorch_model.bin
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating system
+.DS_Store
+Thumbs.db

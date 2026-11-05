@@ -1,0 +1,6 @@
+{
+    "learning_rate": 3.818145165896868e-05,
+    "train_batch_size": 8,
+    "weight_decay": 0.09127267288786131,
+    "epochs": 4
+}

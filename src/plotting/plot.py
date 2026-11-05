@@ -1,3 +1,0 @@
-"""
-Placeholder script - empty!
-"""
