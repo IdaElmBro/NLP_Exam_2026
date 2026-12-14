@@ -1,0 +1,51 @@
+train_culture,method,eval_set,holdout,n,n_seeds,auroc,auroc_lo,auroc_hi,acc,acc_lo,acc_hi
+EnglishIndia,finetune,test_other_culture_same_topic,pooled(all 3),600,3,0.614,0.574,0.652,0.558,0.528,0.593
+EnglishIndia,finetune,test_topic,pooled(all 3),599,3,0.567,0.525,0.605,0.548,0.517,0.579
+EnglishIndia,frozen_lr,test_other_culture_same_topic,pooled(all 3),600,1,0.583,0.539,0.628,0.557,0.517,0.597
+EnglishIndia,frozen_lr,test_topic,pooled(all 3),599,1,0.543,0.496,0.59,0.523,0.482,0.563
+EnglishIndia,length_only,test_other_culture_same_topic,pooled(all 3),600,1,0.658,0.616,0.701,0.595,0.555,0.637
+EnglishIndia,length_only,test_topic,pooled(all 3),599,1,0.574,0.529,0.617,0.559,0.516,0.596
+EnglishIndia,setfit,test_other_culture_same_topic,pooled(all 3),600,3,0.55,0.507,0.6,0.529,0.494,0.568
+EnglishIndia,setfit,test_topic,pooled(all 3),599,3,0.536,0.491,0.584,0.525,0.49,0.564
+EnglishIndia,tfidf_lr,test_other_culture_same_topic,pooled(all 3),600,1,0.55,0.506,0.593,0.533,0.493,0.572
+EnglishIndia,tfidf_lr,test_topic,pooled(all 3),599,1,0.564,0.52,0.61,0.536,0.497,0.576
+EnglishUS,finetune,test_other_culture_same_topic,pooled(all 3),599,3,0.574,0.531,0.616,0.554,0.518,0.585
+EnglishUS,finetune,test_topic,pooled(all 3),600,3,0.717,0.681,0.754,0.669,0.638,0.699
+EnglishUS,frozen_lr,test_other_culture_same_topic,pooled(all 3),599,1,0.537,0.49,0.585,0.533,0.492,0.574
+EnglishUS,frozen_lr,test_topic,pooled(all 3),600,1,0.591,0.548,0.638,0.558,0.52,0.598
+EnglishUS,length_only,test_other_culture_same_topic,pooled(all 3),599,1,0.575,0.531,0.619,0.568,0.529,0.606
+EnglishUS,length_only,test_topic,pooled(all 3),600,1,0.646,0.6,0.689,0.595,0.557,0.637
+EnglishUS,setfit,test_other_culture_same_topic,pooled(all 3),599,3,0.58,0.538,0.624,0.565,0.531,0.598
+EnglishUS,setfit,test_topic,pooled(all 3),600,3,0.694,0.649,0.731,0.644,0.61,0.678
+EnglishUS,tfidf_lr,test_other_culture_same_topic,pooled(all 3),599,1,0.551,0.502,0.597,0.549,0.509,0.588
+EnglishUS,tfidf_lr,test_topic,pooled(all 3),600,1,0.72,0.68,0.76,0.67,0.633,0.708
+EnglishIndia,finetune,test_other_culture_full,abortion,600,3,0.724,0.687,0.76,0.639,0.605,0.673
+EnglishIndia,finetune,test_other_culture_full,bestFriend,600,3,0.645,0.604,0.682,0.595,0.559,0.625
+EnglishIndia,finetune,test_other_culture_full,deathPenalty,600,3,0.716,0.678,0.751,0.628,0.595,0.661
+EnglishIndia,frozen_lr,test_other_culture_full,abortion,600,1,0.742,0.705,0.78,0.655,0.62,0.692
+EnglishIndia,frozen_lr,test_other_culture_full,bestFriend,600,1,0.611,0.566,0.655,0.563,0.522,0.602
+EnglishIndia,frozen_lr,test_other_culture_full,deathPenalty,600,1,0.702,0.661,0.742,0.623,0.585,0.662
+EnglishIndia,length_only,test_other_culture_full,abortion,600,1,0.663,0.622,0.706,0.602,0.565,0.64
+EnglishIndia,length_only,test_other_culture_full,bestFriend,600,1,0.663,0.622,0.704,0.607,0.568,0.643
+EnglishIndia,length_only,test_other_culture_full,deathPenalty,600,1,0.663,0.618,0.705,0.617,0.577,0.653
+EnglishIndia,setfit,test_other_culture_full,abortion,600,3,0.737,0.695,0.772,0.656,0.619,0.689
+EnglishIndia,setfit,test_other_culture_full,bestFriend,600,3,0.576,0.529,0.62,0.557,0.518,0.592
+EnglishIndia,setfit,test_other_culture_full,deathPenalty,600,3,0.687,0.642,0.726,0.628,0.59,0.662
+EnglishIndia,tfidf_lr,test_other_culture_full,abortion,600,1,0.7,0.661,0.74,0.637,0.598,0.675
+EnglishIndia,tfidf_lr,test_other_culture_full,bestFriend,600,1,0.562,0.517,0.611,0.542,0.502,0.582
+EnglishIndia,tfidf_lr,test_other_culture_full,deathPenalty,600,1,0.652,0.607,0.695,0.59,0.548,0.632
+EnglishUS,finetune,test_other_culture_full,abortion,599,3,0.658,0.618,0.696,0.614,0.58,0.646
+EnglishUS,finetune,test_other_culture_full,bestFriend,599,3,0.576,0.534,0.62,0.552,0.516,0.587
+EnglishUS,finetune,test_other_culture_full,deathPenalty,599,3,0.65,0.608,0.689,0.602,0.568,0.638
+EnglishUS,frozen_lr,test_other_culture_full,abortion,599,1,0.683,0.641,0.721,0.604,0.564,0.641
+EnglishUS,frozen_lr,test_other_culture_full,bestFriend,599,1,0.571,0.522,0.62,0.571,0.533,0.611
+EnglishUS,frozen_lr,test_other_culture_full,deathPenalty,599,1,0.624,0.579,0.667,0.586,0.544,0.623
+EnglishUS,length_only,test_other_culture_full,abortion,599,1,0.578,0.53,0.623,0.548,0.509,0.586
+EnglishUS,length_only,test_other_culture_full,bestFriend,599,1,0.579,0.534,0.622,0.558,0.518,0.594
+EnglishUS,length_only,test_other_culture_full,deathPenalty,599,1,0.579,0.532,0.623,0.559,0.519,0.599
+EnglishUS,setfit,test_other_culture_full,abortion,599,3,0.674,0.636,0.71,0.627,0.595,0.661
+EnglishUS,setfit,test_other_culture_full,bestFriend,599,3,0.569,0.526,0.613,0.555,0.521,0.591
+EnglishUS,setfit,test_other_culture_full,deathPenalty,599,3,0.633,0.59,0.676,0.607,0.571,0.643
+EnglishUS,tfidf_lr,test_other_culture_full,abortion,599,1,0.622,0.578,0.67,0.599,0.559,0.641
+EnglishUS,tfidf_lr,test_other_culture_full,bestFriend,599,1,0.558,0.514,0.604,0.544,0.506,0.584
+EnglishUS,tfidf_lr,test_other_culture_full,deathPenalty,599,1,0.61,0.565,0.659,0.583,0.544,0.624

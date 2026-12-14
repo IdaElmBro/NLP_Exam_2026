@@ -1,49 +1,39 @@
-import pandas as pd
 
-from data.load_data import main as load_data
-from data.clean_data import main as clean_dataset
-from data.split_data import main as split_data
+from prepare.load_data import main as load_data
+from prepare.clean_data import main as clean_dataset
+from prepare.split_data import main as split_data
 
-from models.baseline.train_baseline import main as train_baseline
-from models.bert.train_bert import main as train_bert
+from run_experiment import main as run_experiments
+from measure_energy import main as measure_energy
+from aggregate_results import main as aggregate_results
+from make_report import main as make_report
 
-from models.baseline.evaluate_baseline import main as evaluate_baseline
-from models.bert.evaluate_bert import main as evaluate_bert
-from models.compare_models import main as compare_models
 
 def main():
 
-    # 1. Load raw data
     print("\n1. Loading raw data...")
     load_data()
 
-    # 2. Clean data
     print("\n2. Cleaning data...")
     clean_dataset()
 
-    # 3. Split data
-    print("\n3. Splitting dataset...")
+    print("\n3. Splitting dataset (leave-one-topic-out, both directions)...")
     split_data()
 
-    # 4. Train baseline
-    print("\n4. Training baseline...")
-    train_baseline()
+    # all five methods, seeds 0 1 2; finished runs are skipped, so this resumes after an interruption
+    print("\n4. Running experiments...")
+    run_experiments()
+    # run_experiments(methods=["length_only", "tfidf_lr", "frozen_lr"])   # quick first look
 
-    # 5. Train BERT (optimization runs only if needed)
-    print("\n5. Training BERT...")
-    train_bert()
+    # energy of one training run per method (a few minutes); remove this step if you do not need it
+    #print("\n5. Measuring energy...")
+    #measure_energy()
 
-    # 6. Evaluate baseline
-    print("\n6. Evaluating baseline...")
-    evaluate_baseline()
+    print("\n6. Aggregating results...")
+    aggregate_results()
 
-    # 7. Evaluate BERT
-    print("\n7. Evaluating BERT...")
-    evaluate_bert()
-
-    # 8. Compare models
-    print("\n8. Comparing models...")
-    compare_models()
+    print("\n7. Making plots and tables...")
+    make_report()
 
     print("\nPipeline completed!")
 
