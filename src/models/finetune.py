@@ -1,6 +1,5 @@
 
 from scipy.special import softmax
-
 from models.bert_trainer import get_tokenizer, tokenize_df, create_trainer
 
 

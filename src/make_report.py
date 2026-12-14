@@ -4,8 +4,7 @@ Plots and tables from the aggregated results (run aggregate_results.py first). U
 
 Plots (results/plots/):
   figure1_pooled_<metric>.png    dot-and-whisker plot, 95% bootstrap CIs, pooled over the three held-out
-                                 topics. The grey band is the length-only baseline's CI: a dot inside it is not
-                                 distinguishable from word count (square = TF-IDF, circles = embedding models)
+                                 topics. The grey band is the length-only baseline's CI. (square = TF-IDF, circles = embedding models)
   figure2_heatmaps_<metric>.png  mean score per method x held-out topic (red below chance, blue above)
 
 Tables (results/topic_holdout/tables/, .csv), cells read "score [95% bootstrap CI]":

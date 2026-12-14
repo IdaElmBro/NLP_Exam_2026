@@ -9,6 +9,8 @@ from aggregate_results import main as aggregate_results
 from make_report import main as make_report
 
 
+# run the whole pipeline
+
 def main():
 
     print("\n1. Loading raw data...")
@@ -25,14 +27,10 @@ def main():
     run_experiments()
     # run_experiments(methods=["length_only", "tfidf_lr", "frozen_lr"])   # quick first look
 
-    # energy of one training run per method (a few minutes); remove this step if you do not need it
-    #print("\n5. Measuring energy...")
-    #measure_energy()
-
-    print("\n6. Aggregating results...")
+    print("\n5. Aggregating results...")
     aggregate_results()
 
-    print("\n7. Making plots and tables...")
+    print("\n6. Making plots and tables...")
     make_report()
 
     print("\nPipeline completed!")

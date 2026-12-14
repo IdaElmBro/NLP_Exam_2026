@@ -10,10 +10,6 @@ Outputs (in results/):
       (their examples are disjoint across runs, so pooling is valid)
     - test_other_culture_full: reported per held-out run (the same other-culture examples are
       reused in every run, so pooling would double count them)
-
-The bootstrap resamples examples; each resample is scored for every seed and averaged over seeds,
-so the CI reflects test-set sampling noise with seed variance averaged out.
-
 """
 import numpy as np
 import pandas as pd
@@ -26,13 +22,13 @@ rng = np.random.default_rng(BOOTSTRAP_SEED)
 
 
 def scores(y, P):
-    """mean over seeds (columns of P) of AUROC and accuracy"""
+    """mean over seeds of AUROC and accuracy"""
     seeds = range(P.shape[1])
     auc = np.mean([roc_auc_score(y, P[:, j]) for j in seeds])
     acc = np.mean([accuracy_score(y, P[:, j] >= DECISION_THRESHOLD) for j in seeds])
     return auc, acc
 
-
+# create bootstrapped CIs
 def bootstrap(group):
     piv = group.pivot(index="key", columns="seed", values="prob")
     y = (group.drop_duplicates("key").set_index("key")
@@ -58,7 +54,7 @@ def main():
     df = pd.concat((pd.read_csv(f) for f in files), ignore_index=True)
     df["key"] = df["holdout"] + "|" + df["eval_set"] + "|" + df["row"].astype(str)
 
-    # ---- per-run metrics (mean/std over seeds) ----
+    # per-run metrics (mean/std over seeds)
     per_seed = []
     for keys, g in df.groupby(["train_culture", "holdout", "method", "eval_set", "seed"]):
         per_seed.append((*keys,
@@ -71,7 +67,7 @@ def main():
     per_run.to_csv(PER_RUN_METRICS_PATH)
     print("\nPer-run metrics (mean/std over seeds):\n", per_run)
 
-    # ---- pooled / per-run metrics with bootstrap CIs ----
+    # pooled and per-run metrics with bootstrap CIs 
     rows = []
     for keys, g in df[df["eval_set"].isin(POOLED_EVAL_SETS)].groupby(["train_culture", "method", "eval_set"]):
         rows.append({"train_culture": keys[0], "method": keys[1], "eval_set": keys[2],

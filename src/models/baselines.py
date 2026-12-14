@@ -9,6 +9,9 @@ from params import (EMBED_MODEL, EMBED_MAX_SEQ_LEN, ENCODE_BATCH_SIZE, LR_MAX_IT
                     TFIDF_MIN_DF, POSITIVE_ID)
 
 
+
+# This script contain functions for running the 2 primary baselines and the frozen embeddings
+
 def run_frozen_lr(train_df, evals, seed):
     """Frozen sentence embeddings + logistic regression."""
     from sentence_transformers import SentenceTransformer
@@ -23,8 +26,9 @@ def run_frozen_lr(train_df, evals, seed):
     return {name: clf.predict_proba(embed(df))[:, POSITIVE_ID] for name, df in evals.items()}
 
 
+
 def run_length_only(train_df, evals, seed):
-    """Shortcut check: logistic regression on word count alone."""
+    """logistic regression on word count alone."""
     def features(df):
         n = df["statement"].str.split().str.len().to_numpy()
         return np.column_stack([n, np.log1p(n)])
@@ -33,8 +37,9 @@ def run_length_only(train_df, evals, seed):
     return {name: clf.predict_proba(features(df))[:, POSITIVE_ID] for name, df in evals.items()}
 
 
+
 def run_tfidf_lr(train_df, evals, seed):
-    """Shortcut check: logistic regression on TF-IDF unigrams (vocabulary only, no pretrained model)."""
+    """logistic regression on TF-IDF unigrams (vocabulary only)."""
     clf = make_pipeline(TfidfVectorizer(min_df=TFIDF_MIN_DF), LogisticRegression(max_iter=LR_MAX_ITER))
     clf.fit(train_df["statement"], train_df["label_id"])
     return {name: clf.predict_proba(df["statement"])[:, POSITIVE_ID] for name, df in evals.items()}
