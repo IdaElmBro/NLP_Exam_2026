@@ -84,7 +84,7 @@ Reported in the paper as Tables 3 to 6 and Figures 1 and 2; `make_report.py` wri
 | Table 4: accuracy [95% CI] at a 0.5 cutoff, same layout | `table2_pooled_accuracy.csv` |
 | Table 5: AUROC on all topics of the other population, by topic left out | `table3_other_population_auroc.csv` |
 | Table 6: per-model summary (mean AUROC, wins against word count and frozen embeddings, seed variation) | `table4_method_summary.csv` |
-| Figure 1: forest plot of Table 1 with the word-count interval as a grey band | `figure1_pooled_auroc.png` |
+| Figure 1: forest plot of Table 3 with the word-count interval as a grey band | `figure1_pooled_auroc.png` |
 | Figure 2: mean AUROC per model and held-out topic | `figure2_heatmaps_auroc.png` |
 
 ### Main findings:
