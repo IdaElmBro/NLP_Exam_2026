@@ -1,40 +1,55 @@
-## META EXPLANATION: How to use this folder & README
-This folder can be used in different ways: 
+# Data 
 
-1. You can use this README to provide instructions on how to download the data and place it here. While you work on the code, you would also place it in this folder, but ignore the file using `gitignore`. See [Example 1](#example-1-readme-without-pushing-data) and its meta explanation. 
+ 
+The data folder contains the csv's: `cleaned_dataset.csv`and the `crossCulturalDeception2014.csv`, and the folders: `raw_data` and `splits`. 
 
-2. You can upload files directly (e.g., `raw_data.txt` and `clean_data.txt`). It would still be a good idea to give a short overview of what the folder contains in README. See [Example 2](#example-2-readme-where-you-push-the-data).
-
-### Note: If your data is not freely available for download
-1. You can also write in your exam that the dataset is sent as "extra material" to the examiners (if you are allowed to share but not distribute widely on GitHub). 
-
-2. A final alternative is to provide some fake "dummy data" that makes your code able to run.
-
-## EXAMPLE 1: README without pushing data
-Download the *Indo fashion* [Kaggle dataset](https://www.kaggle.com/datasets/validmodel/indo-fashion-dataset) dataset from kaggle and place it in this folder ! 
-
-If downloaded and placed properly, this folder should be structured with subdirectories as such: 
+  
+### Repository structure: 
 ```
-└── data
-    ├── README.md
-    ├── metadata      <--- JSON files containing metadata for each set of data (test_data.json, train_data.json, val_data.json)     
-    ├── test          <--- JPEG files as test set
-    ├── train         <--- JPEG files as train set
-    └── val           <--- JPEG files as validation set
+data/
+├──raw_data/crossCulturalDeception.2014/<population>/<topic>/<label> 
+├── crossCulturalDeception2014.csv          
+├── cleaned_dataset.csv                     
+└── splits/                                 
+    ├── train_EnglishUS/holdout_<topic>/
+    └── train_EnglishIndia/holdout_<topic>/
 ```
+ 
+## Raw data
+ 
+The cross-cultural deception corpus as desribed in Pérez-Rosas and Mihalcea (2014). The data is divided into seperate folders for truthful and deceptive statements on three topics (abortion, best friend, death penalty), written by American and Indian English speakers
+(as well as a Spanish dataset from Mexico, and a Romanian dataset, which is not used here).
+The raw data is combined into one table in `crossCulturalDeception2014.csv` (step 1). 
+ 
+## Cleaned data
+ 
+`cleaned_dataset.csv` has one row per statement with the columns `statement`, `label` (truthful or
+deceptive), `label_id` (0 or 1), `culture` and `topic`. Cleaning removes missing, empty, one-word and
+duplicate statements (step 2).
+ 
+## Splits
 
-### META 1: Use this folder but ignore everything but the README !
-If you don't push your data, but instruct people to place it in this folder (as example 1 above), remember to *actually* use the folder for your data, so that your paths from your scripts match this. 
+### Leave-one-topic-out
+ 
+The pipeline employs a Leave-one-topic-out split: 
+ 
+- Each model is trained on two topics, and tested on the third unseen topic.
+- Repeat with each topic held out, so every topic is the test topic once. 
 
-**To avoid pushing the data, you should place everything in the folder but this README in `.gitignore`.** For the example above, this would be: 
-```
-# ignore data folder, but not the readme within !
-data/*
-!data/README.md 
-```
+ 
+Every experiment is run in both directions: train on US and test on India, and train on India and
+test on US. For each held-out topic, three test sets are evaluated:
+ 
+| Test set | What it measures |
+|---|---|
+| `test_topic` | Same population, **new topic** |
+| `test_other_culture_full` | **New population**, all topics (includes topics seen in training) |
+| `test_other_culture_same_topic` | **New population and new topic** (the hardest case) |
+ 
 
-## EXAMPLE 2: README where you push the data
-See this example repository: https://github.com/MinaAlmasi/aarhus-rentmapper/blob/main/data/README.md
+This gives 18 comparisons (3 topics x 3 tests  x two directions)
 
-### META 2: Always a good idea to give a short overview of the files!
-As the example repository does above, even if you have uploaded your data to GitHub, give a description of the files in this data readme, and refer to it in the main README.
+ Each `holdout_<topic>/` folder holds `train_val.csv` and three leave-one-topic-out test sets (step 3).
+
+
+ 
