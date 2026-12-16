@@ -69,7 +69,7 @@ source .env/bin/activate
 
 To run the full pipeline nagivate to the `src` folder and from within run the main script:   
 ```bash 
-python main.py                       # load, clean, split, run all methods, aggregate, plots, tables
+python main.py                       # load, clean, split, run all models, aggregate, plots, tables
 ```
 
  ## Results
@@ -83,17 +83,17 @@ Reported in the paper as Tables 3 to 6 and Figures 1 and 2; `make_report.py` wri
 | Table 3: AUROC [95% CI], pooled over the three held-out topics | `table1_pooled_auroc.csv` |
 | Table 4: accuracy [95% CI] at a 0.5 cutoff, same layout | `table2_pooled_accuracy.csv` |
 | Table 5: AUROC on all topics of the other population, by topic left out | `table3_other_population_auroc.csv` |
-| Table 6: per-method summary (mean AUROC, wins against word count and frozen embeddings, seed variation) | `table4_method_summary.csv` |
-| Figure 1: dot plot of Table 1 with the word-count interval as a grey band | `figure1_pooled_auroc.png` |
-| Figure 2: mean AUROC per method and held-out topic | `figure2_heatmaps_auroc.png` |
+| Table 6: per-model summary (mean AUROC, wins against word count and frozen embeddings, seed variation) | `table4_method_summary.csv` |
+| Figure 1: forest plot of Table 1 with the word-count interval as a grey band | `figure1_pooled_auroc.png` |
+| Figure 2: mean AUROC per model and held-out topic | `figure2_heatmaps_auroc.png` |
 
 ### Main findings:
  
 - Performance is modest: pooled AUROC 0.536 to 0.720, accuracy 0.523 to 0.670.
-- No method reliably beats a classifier that sees only word count.
+- No model reliably beats a classifier that sees only word count.
 - On a new US topic TF-IDF, fine-tuned ModernBERT and SetFit reach AUROC 0.69 to 0.72, against 0.646 for word
-  count, but the intervals overlap. On new India topics no method exceeds 0.574.
+  count, but the intervals overlap. On new India topics no model exceeds 0.574.
 - Cross-population transfer is weak: US-trained TF-IDF, fine-tuned and SetFit models clearly outperform
-  their India-trained counterparts on US data, and every method is near chance (0.54 to 0.58) on India data.
+  their India-trained counterparts on US data, and every model is near chance (0.54 to 0.58) on India data.
 - Adapting the encoder adds little: fine-tuning beats frozen embeddings in 11 of 18 comparisons by 0.009 on
   average, SetFit in 4 of 18.
