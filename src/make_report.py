@@ -15,6 +15,13 @@ from get_paths import PLOT_DIR, TABLE_DIR, PER_RUN_METRICS_PATH, POOLED_METRICS_
 from params import (CULTURES_ENGLISH, METRIC, METRIC_NAMES, EVAL_SETS, POOLED_EVAL_SETS, FULL_EVAL_SET, EVAL_SET_LABELS, METHOD_ORDER,
                     METHOD_NAMES, METHOD_COLORS, BASELINE_METHODS, REFERENCE_METHOD, ADAPTATION_REFERENCE)
 
+
+# script for making all the tables and plots from the aggregated results
+
+# outputs the tables: table1_pooled_auroc.csv, table2_pooled_accuracy.csv, table3_other_population_auroc.csv, and table4_method_summary.csv  
+# outputs the figues: figure1_pooled_auroc.png and figure2_heatmaps_auroc.png
+
+
 # sort the models
 def ordered(methods):
     methods = set(methods)

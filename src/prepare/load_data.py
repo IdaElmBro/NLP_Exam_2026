@@ -6,6 +6,7 @@ from params import TOPICS, CULTURES_ENGLISH, LABELS
 from get_paths import DATA_DIR, DATASET_PATH, RAW_DATA_DIR
 
 
+# script for loading each raw file from the corpus and make it into on CSV
 
 def load_file(file_path, culture, topic, label):
     """Load statements from the raw files"""
