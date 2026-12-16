@@ -1,5 +1,7 @@
 
-# all the seetings used in the project 
+"""
+Central configuration script with all the settings used in the project
+"""
 
 # data
 CULTURES = ["EnglishUS", "EnglishIndia", "SpanishMexico", "Romanian"]

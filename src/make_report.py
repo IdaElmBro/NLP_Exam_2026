@@ -1,4 +1,18 @@
+"""
+Script for making all the tables and plots from the aggregated results
 
+Outputs: 
+Plots (results/plots/):
+  figure1_pooled_<metric>.png    forest plot, 95% bootstrap CIs, pooled over the three held-out
+                                 topics. grey band = length only, square = TF-IDF, circles = embedding models
+  figure2_heatmaps_<metric>.png  heatmap of mean score per model x held-out topic 
+
+Tables (results/topic_holdout/tables/):
+  table1_pooled_auroc.csv           AUROC pooled over the three held-out topics
+  table2_pooled_accuracy.csv        accuracy pooled over the three held-out topics
+  table3_other_population_auroc.csv AUROC on all topics of the other population, per topic left out of training
+  table4_method_summary.csv         Summary of model comparison
+"""
 import textwrap
 
 import matplotlib
@@ -16,10 +30,6 @@ from params import (CULTURES_ENGLISH, METRIC, METRIC_NAMES, EVAL_SETS, POOLED_EV
                     METHOD_NAMES, METHOD_COLORS, BASELINE_METHODS, REFERENCE_METHOD, ADAPTATION_REFERENCE)
 
 
-# script for making all the tables and plots from the aggregated results
-
-# outputs the tables: table1_pooled_auroc.csv, table2_pooled_accuracy.csv, table3_other_population_auroc.csv, and table4_method_summary.csv  
-# outputs the figues: figure1_pooled_auroc.png and figure2_heatmaps_auroc.png
 
 
 # sort the models

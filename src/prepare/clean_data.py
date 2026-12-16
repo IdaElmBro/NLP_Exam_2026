@@ -1,10 +1,10 @@
+""" Script for cleaning the raw csv """
 
 import pandas as pd
 
 from params import LABEL2ID, CULTURES_ENGLISH
 from get_paths import DATASET_PATH, DATA_DIR
 
-# script for cleaning the raw csv
 
 def clean_dataset(df):
     """

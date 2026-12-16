@@ -1,3 +1,16 @@
+
+"""
+Aggregates the saved predictions into result tables with bootstrap confidence intervals.
+ 
+Outputs (in results/topic_holdout/):
+  per_run_metrics.csv   AUROC and accuracy per train culture, held-out topic, model, test set
+                        (mean and std over seeds)
+  pooled_metrics.csv    headline numbers with 95% bootstrap CIs:
+    - test_topic and test_other_culture_same_topic: pooled over the three held-out topics
+    - test_other_culture_full: reported per held-out run 
+ 
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, roc_auc_score

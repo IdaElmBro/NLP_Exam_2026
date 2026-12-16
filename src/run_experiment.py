@@ -1,3 +1,6 @@
+"""
+Trains every model on every leave-one-topic-out split and saves per-example predictions.
+"""
 
 import numpy as np
 import pandas as pd
@@ -9,8 +12,6 @@ from models.baselines import run_frozen_lr, run_length_only, run_tfidf_lr
 from models.setfit_model import run_setfit
 from models.finetune import run_finetune
 
-
-# trains every model on every leave-one-topic-out split and saves per-example predictions.
 
 
 METHODS = {"length_only": run_length_only, "tfidf_lr": run_tfidf_lr,

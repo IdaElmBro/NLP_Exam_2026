@@ -11,7 +11,7 @@ results/
 │   ├── pooled_metrics.csv      
 │   └── tables/               
 ├── plots/                    
-├── hf_cache/                  
+                
 ```
  
 ## Predictions (`preds/`)

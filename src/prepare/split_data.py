@@ -1,11 +1,17 @@
+"""
+Leave-one-topic-out splits, in both directions (train US -> test India, train India -> test US).
+
+For every training population and held-out topic, writes to data/splits/train_<population>/holdout_<topic>/:
+  train_val.csv                       the two other topics, training population (the training data)
+  test_topic.csv                      the held-out topic, training population (new topic, same population)
+  test_other_culture_same_topic.csv   the held-out topic, other population (new topic + new population)
+  test_other_culture_full.csv         all topics, other population (new population)
+"""
 
 import pandas as pd
 from get_paths import SPLITS_DIR, CLEANED_DATASET_PATH, get_run_dir
 from params import CULTURES_ENGLISH
 
-
-# Leave-one-topic-out splits, in both directions (train US and test India, train India and test US).
-# for each train culture and held-out topic, writes train_val.csv, test_topic.csv, test_other_culture_full.csv, test_other_culture_same_topic.csv,
 
 def main():
     df = pd.read_csv(CLEANED_DATASET_PATH)

@@ -1,4 +1,6 @@
 
+""" Setup for full fine-tuning: tokenizer, tokenised data and a Hugging Face Trainer """
+
 from datasets import Dataset
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding,Trainer, TrainingArguments)
 from get_paths import CACHE_DIR, TMP_DIR
@@ -6,7 +8,6 @@ from params import (BERT_NAME,MAX_LENGTH, RANDOM_SEED, LEARNING_RATE, TRAIN_BATC
 from models.model_utils import compute_metrics
 
 
-# setup for full fine-tuning: tokenizer, tokenised data and a Hugging Face Trainer 
 
 def get_tokenizer():
     return AutoTokenizer.from_pretrained(BERT_NAME, cache_dir=CACHE_DIR)

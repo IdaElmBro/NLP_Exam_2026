@@ -1,3 +1,4 @@
+""" Runs the whole pipeline in order """
 
 from prepare.load_data import main as load_data
 from prepare.clean_data import main as clean_dataset

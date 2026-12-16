@@ -1,3 +1,4 @@
+"""SetFit model: contrastive fine-tuning of the embedding model, then a logistic regression head."""
 
 from datasets import Dataset
 from setfit import SetFitModel, Trainer, TrainingArguments

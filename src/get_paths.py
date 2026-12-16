@@ -1,8 +1,6 @@
+"""All paths used by the project"""
 
 from pathlib import Path
-
-
-# all the paths used in the project is saved here
 
 # project root (one level above src)
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

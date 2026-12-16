@@ -1,3 +1,4 @@
+"""Full fine-tuning model: ModernBERT with a classification head """
 
 from scipy.special import softmax
 from models.bert_trainer import get_tokenizer, tokenize_df, create_trainer
