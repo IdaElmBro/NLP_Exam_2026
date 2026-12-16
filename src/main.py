@@ -5,7 +5,6 @@ from prepare.clean_data import main as clean_dataset
 from prepare.split_data import main as split_data
 
 from run_experiment import main as run_experiments
-from measure_energy import main as measure_energy
 from aggregate_results import main as aggregate_results
 from make_report import main as make_report
 
