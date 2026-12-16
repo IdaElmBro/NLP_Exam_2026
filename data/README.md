@@ -1,4 +1,4 @@
-# Data 
+# data/ 
 
  
 The data folder contains the csv's: `cleaned_dataset.csv`and the `crossCulturalDeception2014.csv`, and the folders: `raw_data` and `splits`. 
