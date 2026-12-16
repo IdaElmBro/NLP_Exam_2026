@@ -10,7 +10,7 @@ from params import (EMBED_MODEL, EMBED_MAX_SEQ_LEN, ENCODE_BATCH_SIZE, LR_MAX_IT
 
 
 
-# This script contain functions for running the 2 primary baselines and the frozen embeddings
+# this script contain functions for the 2 primary baselines and the frozen embeddings
 
 def run_frozen_lr(train_df, evals, seed):
     """Frozen sentence embeddings + logistic regression."""

@@ -1,19 +1,4 @@
 
-"""
-Plots and tables from the aggregated results (run aggregate_results.py first). Usage: python make_report.py
-
-Plots (results/plots/):
-  figure1_pooled_<metric>.png    dot-and-whisker plot, 95% bootstrap CIs, pooled over the three held-out
-                                 topics. The grey band is the length-only baseline's CI. (square = TF-IDF, circles = embedding models)
-  figure2_heatmaps_<metric>.png  mean score per method x held-out topic (red below chance, blue above)
-
-Tables (results/topic_holdout/tables/, .csv), cells read "score [95% bootstrap CI]":
-  table1_pooled_auroc.csv           AUROC pooled over the three held-out topics
-  table2_pooled_accuracy.csv        accuracy (0.5 cutoff) pooled over the three held-out topics
-  table3_other_population_auroc.csv AUROC on all topics of the other population, per topic left out of training
-  table4_method_summary.csv         per method: mean AUROC over the 18 per-topic cells, difference to the
-                                    reference methods with win counts, and mean seed standard deviation (RQ3)
-"""
 import textwrap
 
 import matplotlib
@@ -30,19 +15,21 @@ from get_paths import PLOT_DIR, TABLE_DIR, PER_RUN_METRICS_PATH, POOLED_METRICS_
 from params import (CULTURES_ENGLISH, METRIC, METRIC_NAMES, EVAL_SETS, POOLED_EVAL_SETS, FULL_EVAL_SET, EVAL_SET_LABELS, METHOD_ORDER,
                     METHOD_NAMES, METHOD_COLORS, BASELINE_METHODS, REFERENCE_METHOD, ADAPTATION_REFERENCE)
 
-
+# sort the models
 def ordered(methods):
     methods = set(methods)
     return [m for m in METHOD_ORDER if m in methods] + sorted(methods - set(METHOD_ORDER))
 
 
+# draw baselines as squares, the other as circles.
 def marker(method):
     return "s" if method in BASELINE_METHODS else "o"
 
-
+# forrest plot with pooled scores
 def forest_plot():
+    """Figure 1: pooled score with 95% interval per model"""
     pooled = pd.read_csv(POOLED_METRICS_PATH)
-    methods = [m for m in ordered(pooled["method"]) if m != REFERENCE_METHOD]
+    methods = [m for m in ordered(pooled["method"]) if m != REFERENCE_METHOD] # the reference is the grey band
     cultures = sorted(pooled["train_culture"].unique())
     fig, axes = plt.subplots(1, len(cultures), figsize=(12, 4.5), sharex=True, sharey=True, squeeze=False)
 
@@ -84,8 +71,9 @@ def forest_plot():
     fig.savefig(PLOT_DIR / f"figure1_pooled_{METRIC}.png", dpi=200)
     plt.close(fig)
 
-
+#heatmaps
 def heatmaps():
+    """Figure 2: mean score per method and held-out topic"""
     per_run = pd.read_csv(PER_RUN_METRICS_PATH, header=[0, 1], index_col=[0, 1, 2, 3])
     data = per_run[(METRIC, "mean")].rename("value").reset_index()
     methods = ordered(data["method"])
@@ -117,7 +105,7 @@ def heatmaps():
 
 
 def pivot(df, index, metric):
-    """One row per `index`, one column per method, cells like '0.713 [0.677, 0.750]'."""
+    """One row per `index`, one column per model, cells like '0.713 [0.677, 0.750]'."""
     cell = (df[metric].map("{:.3f}".format) + " [" + df[f"{metric}_lo"].map("{:.3f}".format)
             + ", " + df[f"{metric}_hi"].map("{:.3f}".format) + "]")
     df = df.assign(cell=cell, train_culture=pd.Categorical(df["train_culture"], CULTURES_ENGLISH, ordered=True))
@@ -125,8 +113,9 @@ def pivot(df, index, metric):
     return table[ordered(table.columns)].rename(columns=METHOD_NAMES)
 
 
+# make a table that summarizes the differences between the models
 def method_summary():
-    """Per method, over the 18 per-topic cells (2 populations x 3 held-out topics x 3 test sets)."""
+    """Table 6: Per model, over the 18 per-topic cells (2 populations x 3 held-out topics x 3 test sets)."""
     per_run = pd.read_csv(PER_RUN_METRICS_PATH, header=[0, 1], index_col=[0, 1, 2, 3])
     auc = per_run[("auroc", "mean")].unstack("method")           # one row per cell, one column per method
     seed_std = per_run[("auroc", "std")].unstack("method")
@@ -145,7 +134,9 @@ def method_summary():
     pd.DataFrame(rows).T[columns].to_csv(TABLE_DIR / "table4_method_summary.csv", index_label="Method")
 
 
+# tables saved in resutls folder
 def make_tables():
+    """Tables 1 to 4 as csv files."""
     pooled = pd.read_csv(POOLED_METRICS_PATH)
     labels = [EVAL_SET_LABELS[e] for e in POOLED_EVAL_SETS]
     new_topic = pooled[pooled["eval_set"].isin(POOLED_EVAL_SETS)].assign(

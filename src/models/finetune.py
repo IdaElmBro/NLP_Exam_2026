@@ -2,6 +2,7 @@
 from scipy.special import softmax
 from models.bert_trainer import get_tokenizer, tokenize_df, create_trainer
 
+# full finetune model
 
 def run_finetune(train_df, evals, seed):
     """Full fine-tuning with a classification head (settings from params.py)."""

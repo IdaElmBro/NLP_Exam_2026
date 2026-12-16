@@ -1,16 +1,3 @@
-
-"""
-Aggregates the saved predictions into result tables with bootstrap CIs.
-
-Outputs (in results/):
-  per_run_metrics.csv   AUROC and accuracy per train culture, held-out topic, method, eval set
-                        (mean and std over seeds); accuracy uses the 0.5 cutoff
-  pooled_metrics.csv    headline numbers with 95% bootstrap CIs:
-    - test_topic and test_other_culture_same_topic: pooled over the three held-out topics
-      (their examples are disjoint across runs, so pooling is valid)
-    - test_other_culture_full: reported per held-out run (the same other-culture examples are
-      reused in every run, so pooling would double count them)
-"""
 import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, roc_auc_score
@@ -30,6 +17,8 @@ def scores(y, P):
 
 # create bootstrapped CIs
 def bootstrap(group):
+    """Point estimates and 95% bootstrap intervals"""
+    # one row per statement, one column per seed
     piv = group.pivot(index="key", columns="seed", values="prob")
     y = (group.drop_duplicates("key").set_index("key")
               .loc[piv.index, "label_id"].to_numpy())
@@ -37,7 +26,7 @@ def bootstrap(group):
     point = scores(y, P)
     boots = []
     for _ in range(N_BOOTSTRAP):
-        idx = rng.integers(0, len(y), len(y))
+        idx = rng.integers(0, len(y), len(y))  # resample statements with replacement
         if len(np.unique(y[idx])) < 2:
             continue
         boots.append(scores(y[idx], P[idx]))
@@ -48,6 +37,7 @@ def bootstrap(group):
 
 
 def main():
+    # load every prediction file
     files = sorted(PREDICTIONS_DIR.glob("*.csv"))
     if not files:
         raise SystemExit(f"No prediction files in {PREDICTIONS_DIR}")

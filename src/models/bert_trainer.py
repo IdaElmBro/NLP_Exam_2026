@@ -6,11 +6,14 @@ from params import (BERT_NAME,MAX_LENGTH, RANDOM_SEED, LEARNING_RATE, TRAIN_BATC
 from models.model_utils import compute_metrics
 
 
+# setup for full fine-tuning: tokenizer, tokenised data and a Hugging Face Trainer 
+
 def get_tokenizer():
     return AutoTokenizer.from_pretrained(BERT_NAME, cache_dir=CACHE_DIR)
 
 
 def tokenize_df(df, tokenizer, text_col="statement"):
+    """turn a dataframe into a tokenised dataset """
     ds = Dataset.from_pandas(
         df[[text_col, "label_id"]].rename(columns={text_col: "statement"}),
         preserve_index=False).rename_column("label_id", "labels")
@@ -19,35 +22,31 @@ def tokenize_df(df, tokenizer, text_col="statement"):
         batched=True)
 
 
-def prepare_data(train_df, val_df=None, text_col="statement"):
-    tokenizer = get_tokenizer()
-    train_dataset = tokenize_df(train_df, tokenizer, text_col)
-    val_dataset = tokenize_df(val_df, tokenizer, text_col) if val_df is not None else None
-    return tokenizer, train_dataset, val_dataset
-
-
-def create_trainer(tokenizer, train_dataset, val_dataset=None, output_dir=TMP_DIR, seed=RANDOM_SEED, epochs=EPOCHS, learning_rate=LEARNING_RATE, train_batch_size=TRAIN_BATCH_SIZE, weight_decay=WEIGHT_DECAY):
-    model = AutoModelForSequenceClassification.from_pretrained(BERT_NAME,
+def create_trainer(tokenizer, train_dataset, output_dir=TMP_DIR, seed=RANDOM_SEED):
+    """ trainer with the fixed settings from params.py"""
+    model = AutoModelForSequenceClassification.from_pretrained(
+        BERT_NAME,
         num_labels=len(LABEL2ID),
         id2label=ID2LABEL,
         label2id=LABEL2ID,
         cache_dir=CACHE_DIR)
 
-    has_val = val_dataset is not None
-    training_args = TrainingArguments(output_dir=str(output_dir), learning_rate=learning_rate, per_device_train_batch_size=train_batch_size, per_device_eval_batch_size=EVAL_BATCH_SIZE, num_train_epochs=epochs, weight_decay=weight_decay,
-        eval_strategy="epoch" if has_val else "no",
-        save_strategy="epoch" if has_val else "no",
-        load_best_model_at_end=has_val,
-        metric_for_best_model=METRIC_FOR_BEST_MODEL if has_val else None,
-        greater_is_better=True,
-        save_total_limit=1,
+    training_args = TrainingArguments(
+        output_dir=str(output_dir),
+        learning_rate=LEARNING_RATE,
+        per_device_train_batch_size=TRAIN_BATCH_SIZE,
+        per_device_eval_batch_size=EVAL_BATCH_SIZE,
+        num_train_epochs=EPOCHS,
+        weight_decay=WEIGHT_DECAY,
+        eval_strategy="no",
+        save_strategy="no",
         report_to="none",
-        seed=seed, data_seed=seed)
+        seed=seed,
+        data_seed=seed)
 
-    return Trainer(model=model,
+    return Trainer(
+        model=model,
         args=training_args,
         train_dataset=train_dataset,
-        eval_dataset=val_dataset,
         processing_class=tokenizer,
-        data_collator=DataCollatorWithPadding(tokenizer),
-        compute_metrics=compute_metrics if has_val else None)
+        data_collator=DataCollatorWithPadding(tokenizer))      # pads each batch to its longest statement

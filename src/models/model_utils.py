@@ -1,6 +1,7 @@
 from scipy.special import softmax
 from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 
+# function for calculating metrics
 
 def compute_metrics(eval_pred):
     logits, labels = eval_pred

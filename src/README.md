@@ -30,5 +30,6 @@ Finished runs in step 4 are skipped, so an interrupted run can be started again.
 ## Subfolders
  
 - `prepare/` data preparation (see `prepare/README.md`)
-- `models/` the five methods (see `models/README.md`)
+- `models/` the five models (see `models/README.md`)
+- `nbs/` two notebooks with data exploration and a simple error analysis
 

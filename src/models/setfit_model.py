@@ -4,9 +4,10 @@ from setfit import SetFitModel, Trainer, TrainingArguments
 
 from params import EMBED_MODEL, EMBED_MAX_SEQ_LEN, SETFIT_ARGS
 
+# setfit
 
 def run_setfit(train_df, evals, seed):
-    """SetFit: contrastive fine-tuning of the embedding model + logistic regression head."""
+    """contrastive fine-tuning of the embedding model + logistic regression head = setfit"""
     train_ds = Dataset.from_pandas(
         train_df[["statement", "label_id"]].rename(columns={"statement": "text", "label_id": "label"}),
         preserve_index=False)

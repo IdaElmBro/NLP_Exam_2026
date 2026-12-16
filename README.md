@@ -35,6 +35,7 @@ cross-validation, together with a similar leave-one-topic-out approach for cross
 ├── requirements.txt
 ├── env_to_jupyter.sh
 ├── setup_env.sh
+│ 
 ├── data/                   
 ├── results/                         
 └── src/                    
@@ -71,44 +72,20 @@ To run the full pipeline nagivate to the `src` folder and from within run the ma
 python main.py                       # load, clean, split, run all methods, aggregate, plots, tables
 ```
 
+ ## Results
  
-## Outputs
+Reported in the paper as Tables 3 to 6 and Figures 1 and 2; `make_report.py` writes them to
+`results/topic_holdout/tables/` and `results/plots/`. The raw numbers are in `pooled_metrics.csv` and
+`per_run_metrics.csv`.
  
-- `results/topic_holdout/preds/` one CSV per (culture, held-out topic, method, seed) with the
-  predicted probability of "deceptive" for every example in every test set
-- `results/topic_holdout/per_run_metrics.csv` metrics per run, mean and std over seeds
-- `results/topic_holdout/pooled_metrics.csv` headline metrics with 95% bootstrap CIs
-- `results/topic_holdout/tables/` tables (`.csv`) with AUROC and CIs
-- `results/plots/` the dot-and-whisker plot, per-topic heatmaps and score-vs-energy plot
- 
-
-## Results
- 
-All numbers are AUROC. Table 1 gives 95% bootstrap confidence intervals, with predictions pooled over the
-three held-out topics (about 600 statements per cell; SetFit and fine-tuning are averaged over three seeds
-inside every bootstrap resample). Chance is 0.5.
- 
-**Table 1: pooled over the three held-out topics**
- 
-| Trained on | Test set | Length only | TF-IDF + LR | Frozen + LR | SetFit | Fine-tuned |
-|---|---|---|---|---|---|---|
-| US | New topic, same population | 0.646 [0.600, 0.689] | 0.720 [0.680, 0.760] | 0.591 [0.548, 0.638] | 0.695 [0.651, 0.733] | 0.713 [0.677, 0.750] |
-| US | New topic + new population | 0.575 [0.531, 0.619] | 0.551 [0.502, 0.597] | 0.537 [0.490, 0.585] | 0.583 [0.539, 0.627] | 0.574 [0.531, 0.616] |
-| India | New topic, same population | 0.574 [0.529, 0.617] | 0.564 [0.520, 0.610] | 0.543 [0.496, 0.590] | 0.536 [0.492, 0.584] | 0.573 [0.530, 0.610] |
-| India | New topic + new population | 0.658 [0.616, 0.701] | 0.550 [0.506, 0.593] | 0.583 [0.539, 0.628] | 0.550 [0.507, 0.601] | 0.619 [0.578, 0.657] |
- 
-**Table 2: the other population, all topics, by topic left out of training** (point estimates; the 95%
-intervals are about +/- 0.04)
- 
-| Trained on | Topic left out | Length only | TF-IDF + LR | Frozen + LR | SetFit | Fine-tuned |
-|---|---|---|---|---|---|---|
-| US | abortion | 0.578 | 0.622 | 0.683 | 0.673 | 0.658 |
-| US | bestFriend | 0.579 | 0.558 | 0.571 | 0.572 | 0.579 |
-| US | deathPenalty | 0.579 | 0.610 | 0.624 | 0.633 | 0.652 |
-| India | abortion | 0.663 | 0.700 | 0.742 | 0.737 | 0.726 |
-| India | bestFriend | 0.663 | 0.562 | 0.611 | 0.577 | 0.645 |
-| India | deathPenalty | 0.663 | 0.652 | 0.702 | 0.686 | 0.715 |
- 
+| Paper | File |
+|---|---|
+| Table 3: AUROC [95% CI], pooled over the three held-out topics | `table1_pooled_auroc.csv` |
+| Table 4: accuracy [95% CI] at a 0.5 cutoff, same layout | `table2_pooled_accuracy.csv` |
+| Table 5: AUROC on all topics of the other population, by topic left out | `table3_other_population_auroc.csv` |
+| Table 6: per-method summary (mean AUROC, wins against word count and frozen embeddings, seed variation) | `table4_method_summary.csv` |
+| Figure 1: dot plot of Table 1 with the word-count interval as a grey band | `figure1_pooled_auroc.png` |
+| Figure 2: mean AUROC per method and held-out topic | `figure2_heatmaps_auroc.png` |
 
 ### Main findings:
  

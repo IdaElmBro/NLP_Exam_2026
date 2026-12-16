@@ -1,5 +1,5 @@
 
-"""Central experiment configuration."""
+# all the seetings used in the project 
 
 # data
 CULTURES = ["EnglishUS", "EnglishIndia", "SpanishMexico", "Romanian"]
@@ -65,5 +65,5 @@ METHOD_NAMES = {"length_only": "Length only", "tfidf_lr": "TF-IDF + LR", "frozen
 METHOD_COLORS = {"length_only": "#7F7F7F", "tfidf_lr": "#CC79A7", "frozen_lr": "#0072B2",
                  "setfit": "#D55E00", "finetune": "#009E73"}       
 BASELINE_METHODS = ["length_only", "tfidf_lr"]                     # drawn as squares
-REFERENCE_METHOD = "length_only"                                   # drawn as a grey band in the dot plot
+REFERENCE_METHOD = "length_only"                                   # drawn as a grey band in the forrest plot
 ADAPTATION_REFERENCE = "frozen_lr"                                 # the summary table compares methods with this one too

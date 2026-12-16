@@ -46,9 +46,7 @@ def main():
     
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    # load full dataset
     df = pd.read_csv(DATASET_PATH)
-    # clean dataset
     df_clean = clean_dataset(df)
 
 
