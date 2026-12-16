@@ -10,7 +10,7 @@ from models.setfit_model import run_setfit
 from models.finetune import run_finetune
 
 
-# trains every method on every leave-one-topic-out split and saves per-example predictions.
+# trains every model on every leave-one-topic-out split and saves per-example predictions.
 
 
 METHODS = {"length_only": run_length_only, "tfidf_lr": run_tfidf_lr,
