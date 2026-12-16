@@ -61,7 +61,7 @@ bash env_to_jupyter.sh
 ```
 Lastly, activate the environment with:
 ```bash
-source .venv/bin/activate
+source .env/bin/activate
 ```
  
  
