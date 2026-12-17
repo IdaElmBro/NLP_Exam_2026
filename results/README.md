@@ -37,6 +37,6 @@ File name: `<culture>__holdout_<topic>__<method>__s<seed>.csv`. One row per test
 | `figure1_pooled_auroc.png` | dot plot of table 1; the grey band is the word-count interval |
 | `figure2_heatmaps_auroc.png` | mean AUROC per method and held-out topic |
  
-The tables and figures are written by `src/make_report.py`. Set `METRIC = "acc"` in `src/params.py` to draw
+The tables and figures are written by `src/06_make_report.py`. Set `METRIC = "acc"` in `src/params.py` to draw
 the figures for accuracy instead.
  

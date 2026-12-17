@@ -35,6 +35,7 @@ cross-validation, together with a similar leave-one-topic-out approach for cross
 ├── requirements.txt
 ├── env_to_jupyter.sh
 ├── setup_env.sh
+├── run.sh
 │ 
 ├── data/                   
 ├── results/                         
@@ -45,7 +46,7 @@ Data flow: raw data -> cleaned data -> splits -> predictions -> aggregated table
 
 
 
- ## Technical Requirements 
+## Technical Requirements 
 The pipeline was run with Python v3.12.3 on UCloud with the Visual Studio Code IDE, on a 1/7 gpu-nvidia-b200 machine. 
 
 
@@ -59,22 +60,17 @@ In order to run the Jupyter Notebooks, install IPython kernel, by running:
 ```bash
 bash env_to_jupyter.sh
 ```
-Lastly, activate the environment with:
-```bash
-source .env/bin/activate
-```
- 
  
 ## Running
 
-To run the full pipeline nagivate to the `src` folder and from within run the main script:   
+To run the full pipeline, stay at the repository root and run `run.sh`. This activates the virtual environment before running the pipeline.
 ```bash 
-python main.py                       # load, clean, split, run all models, aggregate, plots, tables
+bash run.sh                       # load, clean, split, run all models, aggregate, plots, tables
 ```
 
  ## Results
  
-Reported in the paper as Tables 3 to 6 and Figures 1 and 2; `make_report.py` writes them to
+Reported in the paper as Tables 3 to 6 and Figures 1 and 2; `06_make_report.py` writes them to
 `results/topic_holdout/tables/` and `results/plots/`. The raw numbers are in `pooled_metrics.csv` and
 `per_run_metrics.csv`.
  

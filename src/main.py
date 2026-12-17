@@ -31,7 +31,7 @@ def main():
     aggregate_results()
 
     print("\n6. Making plots and tables...")
-    make_report()
+    #make_report()
 
     print("\nPipeline completed!")
 

@@ -19,9 +19,6 @@ from get_paths import PREDICTIONS_DIR, PER_RUN_METRICS_PATH, POOLED_METRICS_PATH
 from params import POOLED_EVAL_SETS, FULL_EVAL_SET, N_BOOTSTRAP, BOOTSTRAP_SEED, DECISION_THRESHOLD
 
 
-# script for aggregating all the results 
-# outputs:  per_run_metrics.csv and pooled_metrics.csv 
-
 rng = np.random.default_rng(BOOTSTRAP_SEED)
 
 
