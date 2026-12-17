@@ -22,7 +22,7 @@ Finished runs in step 4 are skipped, so an interrupted run can be started again.
 
 ## 02_split_data.py
  
-For every training population (US, India) and every held-out topic, `split_data.py` writes one folder
+For every training population (US, India) and every held-out topic, `03_split_data.py` writes one folder
 `data/splits/train_<culture>/holdout_<topic>/` with four files. With 200 statements per topic and culture:
  
 | File | Content | Statements |
